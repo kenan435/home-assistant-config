@@ -102,7 +102,7 @@ views:
                     name: Kids
                   - entity: light.licht_zimmer
                     name: Adnan
-                  - entity: light.licht_bad
+                  - entity: light.badezimmer
                     name: Bathroom
 
               - type: glance
