@@ -90,12 +90,8 @@ views:
                     name: Living
                   - entity: light.licht_kuche
                     name: Kitchen
-                  - entity: light.office_light
-                    name: Office 1
-                  - entity: light.office_light_2
-                    name: Office 2
-                  - entity: light.office_light_3
-                    name: Office 3
+                  - entity: light.yeelight_ceiling3_0x7d1dd82
+                    name: Office
                   - entity: light.licht_schlafen
                     name: Bedroom
                   - entity: light.licht_kind
@@ -392,6 +388,12 @@ views:
         entity: sensor.temperature_buro
         name: Office Temperature
         graph: line
+
+      - type: entities
+        title: Light
+        entities:
+          - entity: light.yeelight_ceiling3_0x7d1dd82
+            name: Office Light
 
       - type: entities
         title: Blinds
