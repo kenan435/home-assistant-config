@@ -246,7 +246,7 @@ views:
     path: heating
     cards:
       - type: entities
-        title: Downstairs
+        title: Ground Floor
         entities:
           - entity: climate.living_room_heating
             name: Living Room
