@@ -100,6 +100,8 @@ views:
                     name: Adnan
                   - entity: light.badezimmer
                     name: Bathroom
+                  - entity: light.hallway_ceiling_light
+                    name: Hallway
 
               - type: glance
                 title: Security
@@ -275,6 +277,8 @@ views:
         entities:
           - entity: light.licht_wohnen
             name: Living Room
+          - entity: light.living_room_ceiling_light
+            name: Ceiling Light
           - entity: light.licht_essen
             name: Dining Room
           - entity: light.floor_lamp_basic
@@ -443,6 +447,8 @@ views:
             name: Terrace
           - entity: light.licht_flur_eg
             name: Hallway EG
+          - entity: light.hallway_ceiling_light
+            name: Hallway Ceiling Light
           - entity: light.licht_flur_og
             name: Hallway OG
           - entity: light.licht_ug_flur
