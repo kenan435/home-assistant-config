@@ -533,9 +533,276 @@ views:
       - type: media-control
         entity: media_player.denon_avr_x2400h
 
-      - type: media-control
-        entity: media_player.shield_2
-        name: SHIELD (Family Room)
+      # NVIDIA SHIELD (Family Room): Android TV Remote integration
+      - type: vertical-stack
+        cards:
+          - type: media-control
+            entity: media_player.shield_2
+          - type: grid
+            columns: 3
+            square: false
+            cards:
+              - type: button
+                name: Back
+                icon: mdi:arrow-left
+                show_state: false
+                tap_action:
+                  action: perform-action
+                  perform_action: remote.send_command
+                  target:
+                    entity_id: remote.shield
+                  data:
+                    command: BACK
+              - type: button
+                name: Up
+                icon: mdi:chevron-up
+                show_state: false
+                tap_action:
+                  action: perform-action
+                  perform_action: remote.send_command
+                  target:
+                    entity_id: remote.shield
+                  data:
+                    command: DPAD_UP
+              - type: button
+                name: Home
+                icon: mdi:home
+                show_state: false
+                tap_action:
+                  action: perform-action
+                  perform_action: remote.send_command
+                  target:
+                    entity_id: remote.shield
+                  data:
+                    command: HOME
+              - type: button
+                name: Left
+                icon: mdi:chevron-left
+                show_state: false
+                tap_action:
+                  action: perform-action
+                  perform_action: remote.send_command
+                  target:
+                    entity_id: remote.shield
+                  data:
+                    command: DPAD_LEFT
+              - type: button
+                name: OK
+                icon: mdi:circle-medium
+                show_state: false
+                tap_action:
+                  action: perform-action
+                  perform_action: remote.send_command
+                  target:
+                    entity_id: remote.shield
+                  data:
+                    command: DPAD_CENTER
+              - type: button
+                name: Right
+                icon: mdi:chevron-right
+                show_state: false
+                tap_action:
+                  action: perform-action
+                  perform_action: remote.send_command
+                  target:
+                    entity_id: remote.shield
+                  data:
+                    command: DPAD_RIGHT
+              - type: button
+                name: Menu
+                icon: mdi:menu
+                show_state: false
+                tap_action:
+                  action: perform-action
+                  perform_action: remote.send_command
+                  target:
+                    entity_id: remote.shield
+                  data:
+                    command: MENU
+              - type: button
+                name: Down
+                icon: mdi:chevron-down
+                show_state: false
+                tap_action:
+                  action: perform-action
+                  perform_action: remote.send_command
+                  target:
+                    entity_id: remote.shield
+                  data:
+                    command: DPAD_DOWN
+              - type: button
+                name: Power
+                icon: mdi:power
+                show_state: false
+                tap_action:
+                  action: perform-action
+                  perform_action: remote.send_command
+                  target:
+                    entity_id: remote.shield
+                  data:
+                    command: POWER
+          - type: grid
+            columns: 4
+            square: false
+            cards:
+              - type: button
+                name: Rewind
+                icon: mdi:rewind
+                show_state: false
+                tap_action:
+                  action: perform-action
+                  perform_action: remote.send_command
+                  target:
+                    entity_id: remote.shield
+                  data:
+                    command: MEDIA_REWIND
+              - type: button
+                name: Play/Pause
+                icon: mdi:play-pause
+                show_state: false
+                tap_action:
+                  action: perform-action
+                  perform_action: remote.send_command
+                  target:
+                    entity_id: remote.shield
+                  data:
+                    command: MEDIA_PLAY_PAUSE
+              - type: button
+                name: Forward
+                icon: mdi:fast-forward
+                show_state: false
+                tap_action:
+                  action: perform-action
+                  perform_action: remote.send_command
+                  target:
+                    entity_id: remote.shield
+                  data:
+                    command: MEDIA_FAST_FORWARD
+              - type: button
+                name: Mute
+                icon: mdi:volume-mute
+                show_state: false
+                tap_action:
+                  action: perform-action
+                  perform_action: remote.send_command
+                  target:
+                    entity_id: remote.shield
+                  data:
+                    command: MUTE
+              - type: button
+                name: Vol -
+                icon: mdi:volume-minus
+                show_state: false
+                tap_action:
+                  action: perform-action
+                  perform_action: remote.send_command
+                  target:
+                    entity_id: remote.shield
+                  data:
+                    command: VOLUME_DOWN
+              - type: button
+                name: Search
+                icon: mdi:magnify
+                show_state: false
+                tap_action:
+                  action: perform-action
+                  perform_action: remote.send_command
+                  target:
+                    entity_id: remote.shield
+                  data:
+                    command: SEARCH
+              - type: button
+                name: Settings
+                icon: mdi:cog
+                show_state: false
+                tap_action:
+                  action: perform-action
+                  perform_action: remote.send_command
+                  target:
+                    entity_id: remote.shield
+                  data:
+                    command: SETTINGS
+              - type: button
+                name: Vol +
+                icon: mdi:volume-plus
+                show_state: false
+                tap_action:
+                  action: perform-action
+                  perform_action: remote.send_command
+                  target:
+                    entity_id: remote.shield
+                  data:
+                    command: VOLUME_UP
+          - type: grid
+            columns: 3
+            square: false
+            cards:
+              - type: button
+                name: Netflix
+                icon: mdi:netflix
+                show_state: false
+                tap_action:
+                  action: perform-action
+                  perform_action: remote.turn_on
+                  target:
+                    entity_id: remote.shield
+                  data:
+                    activity: com.netflix.ninja
+              - type: button
+                name: YouTube
+                icon: mdi:youtube
+                show_state: false
+                tap_action:
+                  action: perform-action
+                  perform_action: remote.turn_on
+                  target:
+                    entity_id: remote.shield
+                  data:
+                    activity: com.google.android.youtube.tv
+              - type: button
+                name: Disney+
+                icon: mdi:movie-star
+                show_state: false
+                tap_action:
+                  action: perform-action
+                  perform_action: remote.turn_on
+                  target:
+                    entity_id: remote.shield
+                  data:
+                    activity: com.disney.disneyplus
+              - type: button
+                name: Prime Video
+                icon: mdi:filmstrip
+                show_state: false
+                tap_action:
+                  action: perform-action
+                  perform_action: remote.turn_on
+                  target:
+                    entity_id: remote.shield
+                  data:
+                    activity: com.amazon.amazonvideo.livingroom
+              - type: button
+                name: Plex
+                icon: mdi:plex
+                show_state: false
+                tap_action:
+                  action: perform-action
+                  perform_action: remote.turn_on
+                  target:
+                    entity_id: remote.shield
+                  data:
+                    activity: com.plexapp.android
+              - type: button
+                name: Spotify
+                icon: mdi:spotify
+                show_state: false
+                tap_action:
+                  action: perform-action
+                  perform_action: remote.turn_on
+                  target:
+                    entity_id: remote.shield
+                  data:
+                    activity: com.spotify.tv.android
 
       - type: media-control
         entity: media_player.bedroom_tv
