@@ -86,7 +86,7 @@ views:
               - type: glance
                 title: Lights
                 entities:
-                  - entity: light.licht_wohnen
+                  - entity: light.living_room_ceiling
                     name: Living
                   - entity: light.licht_kuche
                     name: Kitchen
@@ -100,7 +100,7 @@ views:
                     name: Adnan
                   - entity: light.badezimmer
                     name: Bathroom
-                  - entity: light.hallway_ceiling_light
+                  - entity: light.hallway_ceiling
                     name: Hallway
 
               - type: glance
@@ -275,9 +275,7 @@ views:
       - type: entities
         title: Lights
         entities:
-          - entity: light.licht_wohnen
-            name: Living Room
-          - entity: light.living_room_ceiling_light
+          - entity: light.living_room_ceiling
             name: Ceiling Light
           - entity: light.licht_essen
             name: Dining Room
@@ -445,9 +443,7 @@ views:
             name: Front Door
           - entity: light.licht_terrasse
             name: Terrace
-          - entity: light.licht_flur_eg
-            name: Hallway EG
-          - entity: light.hallway_ceiling_light
+          - entity: light.hallway_ceiling
             name: Hallway Ceiling Light
           - entity: light.licht_flur_og
             name: Hallway OG

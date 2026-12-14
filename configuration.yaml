@@ -27,9 +27,10 @@ light:
   - platform: group
     name: "Living Room Lights"
     entities:
-      - light.licht_wohnen
+      - light.living_room_ceiling
       - light.licht_essen
-      - light.floor_lamp_2
+      - light.floor_lamp_basic
+      - light.floor_lamp_basic_2
 
   - platform: group
     name: "Kitchen Lights"
@@ -56,7 +57,7 @@ light:
   - platform: group
     name: "Hallway Lights"
     entities:
-      - light.licht_flur_eg
+      - light.hallway_ceiling
       - light.licht_treppe_eg_wand
       - light.licht_flur_og
 
@@ -88,6 +89,95 @@ template:
           {% else %}
             Never
           {% endif %}
+
+  - light:
+      # Living Room Ceiling: the Yeelight gets its power from the KNX actuator light.licht_wohnen.
+      # On: power the KNX circuit, wait for the Yeelight to join Wi-Fi, then switch it.
+      # Off: switch only the Yeelight so it stays reachable (KNX only if Yeelight is offline).
+      - name: "Living Room Ceiling"
+        unique_id: living_room_ceiling_merged
+        icon: mdi:ceiling-light
+        availability: "{{ true }}"
+        state: "{{ is_state('light.living_room_ceiling_light', 'on') }}"
+        level: "{{ state_attr('light.living_room_ceiling_light', 'brightness') | int(0) }}"
+        turn_on:
+          - action: light.turn_on
+            target:
+              entity_id: light.licht_wohnen
+          - wait_template: "{{ states('light.living_room_ceiling_light') not in ['unavailable', 'unknown'] }}"
+            timeout: "00:00:45"
+            continue_on_timeout: true
+          - action: light.turn_on
+            target:
+              entity_id: light.living_room_ceiling_light
+        set_level:
+          - action: light.turn_on
+            target:
+              entity_id: light.licht_wohnen
+          - wait_template: "{{ states('light.living_room_ceiling_light') not in ['unavailable', 'unknown'] }}"
+            timeout: "00:00:45"
+            continue_on_timeout: true
+          - action: light.turn_on
+            target:
+              entity_id: light.living_room_ceiling_light
+            data:
+              brightness: "{{ brightness }}"
+        turn_off:
+          - if:
+              - condition: template
+                value_template: "{{ states('light.living_room_ceiling_light') in ['unavailable', 'unknown'] }}"
+            then:
+              - action: light.turn_off
+                target:
+                  entity_id: light.licht_wohnen
+            else:
+              - action: light.turn_off
+                target:
+                  entity_id: light.living_room_ceiling_light
+
+      # Hallway Ceiling: the Yeelight gets its power from the KNX actuator light.licht_flur_eg.
+      # On: power the KNX circuit, wait for the Yeelight to join Wi-Fi, then switch it.
+      # Off: switch only the Yeelight so it stays reachable (KNX only if Yeelight is offline).
+      - name: "Hallway Ceiling"
+        unique_id: hallway_ceiling_merged
+        icon: mdi:ceiling-light
+        availability: "{{ true }}"
+        state: "{{ is_state('light.hallway_ceiling_light', 'on') }}"
+        level: "{{ state_attr('light.hallway_ceiling_light', 'brightness') | int(0) }}"
+        turn_on:
+          - action: light.turn_on
+            target:
+              entity_id: light.licht_flur_eg
+          - wait_template: "{{ states('light.hallway_ceiling_light') not in ['unavailable', 'unknown'] }}"
+            timeout: "00:00:45"
+            continue_on_timeout: true
+          - action: light.turn_on
+            target:
+              entity_id: light.hallway_ceiling_light
+        set_level:
+          - action: light.turn_on
+            target:
+              entity_id: light.licht_flur_eg
+          - wait_template: "{{ states('light.hallway_ceiling_light') not in ['unavailable', 'unknown'] }}"
+            timeout: "00:00:45"
+            continue_on_timeout: true
+          - action: light.turn_on
+            target:
+              entity_id: light.hallway_ceiling_light
+            data:
+              brightness: "{{ brightness }}"
+        turn_off:
+          - if:
+              - condition: template
+                value_template: "{{ states('light.hallway_ceiling_light') in ['unavailable', 'unknown'] }}"
+            then:
+              - action: light.turn_off
+                target:
+                  entity_id: light.licht_flur_eg
+            else:
+              - action: light.turn_off
+                target:
+                  entity_id: light.hallway_ceiling_light
 
   - binary_sensor:
       - name: At home
