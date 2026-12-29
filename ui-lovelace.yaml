@@ -100,6 +100,8 @@ views:
                     name: Adnan
                   - entity: light.badezimmer
                     name: Bathroom
+                  - entity: light.licht_wc
+                    name: WC
                   - entity: light.hallway_ceiling
                     name: Hallway
 
@@ -459,7 +461,7 @@ views:
           - entity: binary_sensor.sensor_hausture
             name: Front Door
 
-  # ─── BATHROOM & WC ───────────────────────────────────────────────────────────
+  # ─── BATHROOM (UPSTAIRS) ───────────────────────────────────────────────────────────
   - title: Bathroom
     icon: mdi:shower
     path: bathroom
@@ -472,10 +474,6 @@ views:
       - type: entities
         title: Lights
         entities:
-          - entity: light.licht_wc
-            name: WC
-          - entity: light.licht_wc_wand
-            name: WC Wall
           - entity: light.badezimmer
             name: Bathroom
           - entity: light.hue_color_spot_1
@@ -504,6 +502,31 @@ views:
         entities:
           - entity: cover.rollo_bad
             name: Bathroom Blind
+
+  # ─── WC (GROUND FLOOR) ───────────────────────────────────────────────────────
+  - title: WC
+    icon: mdi:toilet
+    path: wc
+    cards:
+      - type: sensor
+        entity: sensor.temperature_wc
+        name: WC Temperature
+        graph: line
+
+      - type: entities
+        title: Lights
+        entities:
+          - entity: light.licht_wc
+            name: WC Light
+          - entity: light.licht_wc_wand
+            name: Wall Light
+
+      - type: media-control
+        entity: media_player.wc
+
+      - type: entities
+        title: Blinds
+        entities:
           - entity: cover.rollo_wc
             name: WC Blind
 
