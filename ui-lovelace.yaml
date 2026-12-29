@@ -92,10 +92,10 @@ views:
                     name: Kitchen
                   - entity: light.yeelight_ceiling3_0x7d1dd82
                     name: Office
-                  - entity: light.licht_schlafen
-                    name: Bedroom
                   - entity: light.licht_kind
-                    name: Kids
+                    name: Bedroom
+                  - entity: light.licht_schlafen
+                    name: Haaris
                   - entity: light.licht_zimmer
                     name: Adnan
                   - entity: light.badezimmer
@@ -198,7 +198,7 @@ views:
                     name: Kitchen
                   - entity: cover.office_blinds
                     name: Office
-                  - entity: cover.bedroom_blinds
+                  - entity: cover.rollo_kind
                     name: Bedroom
                   - entity: cover.rollo_bad
                     name: Bathroom
@@ -206,7 +206,7 @@ views:
                     name: WC
                   - entity: cover.rollo_zimmer
                     name: "Adnan's Room"
-                  - entity: cover.rollo_kind
+                  - entity: cover.haaris_room_blinds
                     name: "Haaris' Room"
 
           - type: vertical-stack
@@ -228,11 +228,11 @@ views:
                     name: Living Room
                   - entity: climate.office_heating
                     name: Office
-                  - entity: climate.bedroom_heating
+                  - entity: climate.kids_room_heating
                     name: Bedroom
                   - entity: climate.room_heating
                     name: "Adnan's Room"
-                  - entity: climate.kids_room_heating
+                  - entity: climate.bedroom_heating
                     name: "Haaris' Room"
                   - entity: climate.bathroom_heating
                     name: Bathroom
@@ -255,11 +255,11 @@ views:
       - type: entities
         title: Upstairs (3 rooms + bathroom)
         entities:
-          - entity: climate.bedroom_heating
+          - entity: climate.kids_room_heating
             name: Bedroom
           - entity: climate.room_heating
             name: "Adnan's Room"
-          - entity: climate.kids_room_heating
+          - entity: climate.bedroom_heating
             name: "Haaris' Room"
           - entity: climate.bathroom_heating
             name: Bathroom
@@ -347,29 +347,21 @@ views:
     path: bedroom
     cards:
       - type: sensor
-        entity: sensor.temperature_schlafzimmer
+        entity: sensor.temperature_kinderzimmer
         name: Bedroom Temperature
         graph: line
-
-      - type: media-control
-        entity: media_player.bedroom_tv
 
       - type: entities
         title: Lights
         entities:
-          - entity: light.licht_schlafen
+          - entity: light.licht_kind
             name: Bedroom
 
       - type: entities
         title: Blinds
         entities:
-          - entity: cover.bedroom_blinds
-            name: All Bedroom Blinds
-          - type: divider
-          - entity: cover.rollo_schlafen_1
-            name: Bedroom Blind 1
-          - entity: cover.rollo_schlafen_2
-            name: Bedroom Blind 2
+          - entity: cover.rollo_kind
+            name: Bedroom Blind
 
   # ─── OFFICE ──────────────────────────────────────────────────────────────────
   - title: Office
@@ -410,7 +402,7 @@ views:
         entities:
           - entity: light.licht_zimmer
             name: "Adnan's Room"
-          - entity: light.licht_kind
+          - entity: light.licht_schlafen
             name: "Haaris' Room"
 
       - type: entities
@@ -418,8 +410,15 @@ views:
         entities:
           - entity: cover.rollo_zimmer
             name: "Adnan's Room Blind"
-          - entity: cover.rollo_kind
-            name: "Haaris' Room Blind"
+          - entity: cover.haaris_room_blinds
+            name: "All Haaris' Room Blinds"
+          - entity: cover.rollo_schlafen_1
+            name: "Haaris' Room Blind 1"
+          - entity: cover.rollo_schlafen_2
+            name: "Haaris' Room Blind 2"
+
+      - type: media-control
+        entity: media_player.bedroom_tv
 
   # ─── OUTSIDE & HALLWAYS ──────────────────────────────────────────────────────
   - title: Outside
