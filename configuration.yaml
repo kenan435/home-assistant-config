@@ -1,3 +1,8 @@
+homeassistant:
+  customize:
+    cover.bedroom_blinds:
+      friendly_name: "Haaris' Room Blinds"
+
 # Loads default set of integrations. Do not remove.
 default_config:
 
@@ -213,7 +218,8 @@ cover:
       - cover.blind_8
 
   - platform: group
-    name: "Haaris' Room Blinds"
+    # Entity ID stays cover.bedroom_blinds (automations use it); shown name is set under customize
+    name: "Bedroom Blinds"
     entities:
       - cover.rollo_schlafen_1
       - cover.rollo_schlafen_2

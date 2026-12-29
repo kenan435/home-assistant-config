@@ -144,7 +144,7 @@
           - cover.living_room_blinds
           - cover.kitchen_blinds
           - cover.office_blinds
-          - cover.haaris_room_blinds
+          - cover.bedroom_blinds
           - cover.rollo_bad
           - cover.rollo_wc
           - cover.rollo_zimmer
@@ -168,7 +168,7 @@
           - cover.living_room_blinds
           - cover.kitchen_blinds
           - cover.office_blinds
-          - cover.haaris_room_blinds
+          - cover.bedroom_blinds
           - cover.rollo_bad
           - cover.rollo_wc
           - cover.rollo_zimmer
@@ -341,7 +341,7 @@
         temperature: 16
     - delay:
         seconds: 1
-    # Haaris' Room
+    # Bedroom
     - action: input_number.set_value
       target:
         entity_id: input_number.bedroom_day_setpoint
@@ -371,7 +371,7 @@
         temperature: 16
     - delay:
         seconds: 1
-    # Bedroom
+    # Haaris' Room
     - action: input_number.set_value
       target:
         entity_id: input_number.kids_room_day_setpoint

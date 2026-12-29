@@ -206,7 +206,7 @@ views:
                     name: WC
                   - entity: cover.rollo_zimmer
                     name: "Adnan's Room"
-                  - entity: cover.haaris_room_blinds
+                  - entity: cover.bedroom_blinds
                     name: "Haaris' Room"
 
           - type: vertical-stack
@@ -410,7 +410,7 @@ views:
         entities:
           - entity: cover.rollo_zimmer
             name: "Adnan's Room Blind"
-          - entity: cover.haaris_room_blinds
+          - entity: cover.bedroom_blinds
             name: "All Haaris' Room Blinds"
           - entity: cover.rollo_schlafen_1
             name: "Haaris' Room Blind 1"
