@@ -283,18 +283,6 @@ views:
             name: Floor Lamp 1
           - entity: light.floor_lamp_basic_2
             name: Floor Lamp 2
-          - entity: light.hue_color_spot_1
-            name: Spot 1
-          - entity: light.hue_color_spot_2
-            name: Spot 2
-          - entity: light.hue_color_spot_3
-            name: Spot 3
-          - entity: light.hue_color_spot_4
-            name: Spot 4
-          - entity: light.hue_color_spot_5
-            name: Spot 5
-          - entity: light.hue_color_spot_6
-            name: Spot 6
 
       - type: media-control
         entity: media_player.living_room
@@ -490,6 +478,18 @@ views:
             name: WC Wall
           - entity: light.badezimmer
             name: Bathroom
+          - entity: light.hue_color_spot_1
+            name: Spot 1
+          - entity: light.hue_color_spot_2
+            name: Spot 2
+          - entity: light.hue_color_spot_3
+            name: Spot 3
+          - entity: light.hue_color_spot_4
+            name: Spot 4
+          - entity: light.hue_color_spot_5
+            name: Spot 5
+          - entity: light.hue_color_spot_6
+            name: Spot 6
 
       - type: media-control
         entity: media_player.bathroom
