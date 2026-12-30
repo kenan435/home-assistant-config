@@ -92,11 +92,11 @@ views:
                     name: Kitchen
                   - entity: light.yeelight_ceiling3_0x7d1dd82
                     name: Office
-                  - entity: light.licht_kind
+                  - entity: light.bedroom_ceiling
                     name: Bedroom
                   - entity: light.licht_schlafen
                     name: Haaris
-                  - entity: light.licht_zimmer
+                  - entity: light.adnan_s_room_ceiling
                     name: Adnan
                   - entity: light.badezimmer
                     name: Bathroom
@@ -354,7 +354,7 @@ views:
       - type: entities
         title: Lights
         entities:
-          - entity: light.licht_kind
+          - entity: light.bedroom_ceiling
             name: Bedroom
 
       - type: entities
@@ -400,7 +400,7 @@ views:
       - type: entities
         title: Lights
         entities:
-          - entity: light.licht_zimmer
+          - entity: light.adnan_s_room_ceiling
             name: "Adnan's Room"
           - entity: light.licht_schlafen
             name: "Haaris' Room"

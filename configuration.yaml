@@ -46,7 +46,7 @@ light:
   - platform: group
     name: "Bedroom Lights"
     entities:
-      - light.licht_kind
+      - light.bedroom_ceiling
 
   - platform: group
     name: "Bathroom Lights"
@@ -183,6 +183,94 @@ template:
               - action: light.turn_off
                 target:
                   entity_id: light.hallway_ceiling_light
+
+      # Adnan's Room Ceiling: the Yeelight gets its power from the KNX actuator light.licht_zimmer.
+      # On: power the KNX circuit, wait for the Yeelight to join Wi-Fi, then switch it.
+      # Off: switch only the Yeelight so it stays reachable (KNX only if Yeelight is offline).
+      - name: "Adnan's Room Ceiling"
+        unique_id: adnans_room_ceiling_merged
+        icon: mdi:ceiling-light
+        availability: "{{ true }}"
+        state: "{{ is_state('light.yeelight_ceiling1_0x7c51ac3', 'on') }}"
+        level: "{{ state_attr('light.yeelight_ceiling1_0x7c51ac3', 'brightness') | int(0) }}"
+        turn_on:
+          - action: light.turn_on
+            target:
+              entity_id: light.licht_zimmer
+          - wait_template: "{{ states('light.yeelight_ceiling1_0x7c51ac3') not in ['unavailable', 'unknown'] }}"
+            timeout: "00:00:45"
+            continue_on_timeout: true
+          - action: light.turn_on
+            target:
+              entity_id: light.yeelight_ceiling1_0x7c51ac3
+        set_level:
+          - action: light.turn_on
+            target:
+              entity_id: light.licht_zimmer
+          - wait_template: "{{ states('light.yeelight_ceiling1_0x7c51ac3') not in ['unavailable', 'unknown'] }}"
+            timeout: "00:00:45"
+            continue_on_timeout: true
+          - action: light.turn_on
+            target:
+              entity_id: light.yeelight_ceiling1_0x7c51ac3
+            data:
+              brightness: "{{ brightness }}"
+        turn_off:
+          - if:
+              - condition: template
+                value_template: "{{ states('light.yeelight_ceiling1_0x7c51ac3') in ['unavailable', 'unknown'] }}"
+            then:
+              - action: light.turn_off
+                target:
+                  entity_id: light.licht_zimmer
+            else:
+              - action: light.turn_off
+                target:
+                  entity_id: light.yeelight_ceiling1_0x7c51ac3
+
+      # Bedroom Ceiling: the Yeelight gets its power from the KNX actuator light.licht_kind.
+      # On: power the KNX circuit, wait for the Yeelight to join Wi-Fi, then switch it.
+      # Off: switch only the Yeelight so it stays reachable (KNX only if Yeelight is offline).
+      - name: "Bedroom Ceiling"
+        unique_id: bedroom_ceiling_merged
+        icon: mdi:ceiling-light
+        availability: "{{ true }}"
+        state: "{{ is_state('light.yeelight_ceiling1_0x5ea07bf', 'on') }}"
+        level: "{{ state_attr('light.yeelight_ceiling1_0x5ea07bf', 'brightness') | int(0) }}"
+        turn_on:
+          - action: light.turn_on
+            target:
+              entity_id: light.licht_kind
+          - wait_template: "{{ states('light.yeelight_ceiling1_0x5ea07bf') not in ['unavailable', 'unknown'] }}"
+            timeout: "00:00:45"
+            continue_on_timeout: true
+          - action: light.turn_on
+            target:
+              entity_id: light.yeelight_ceiling1_0x5ea07bf
+        set_level:
+          - action: light.turn_on
+            target:
+              entity_id: light.licht_kind
+          - wait_template: "{{ states('light.yeelight_ceiling1_0x5ea07bf') not in ['unavailable', 'unknown'] }}"
+            timeout: "00:00:45"
+            continue_on_timeout: true
+          - action: light.turn_on
+            target:
+              entity_id: light.yeelight_ceiling1_0x5ea07bf
+            data:
+              brightness: "{{ brightness }}"
+        turn_off:
+          - if:
+              - condition: template
+                value_template: "{{ states('light.yeelight_ceiling1_0x5ea07bf') in ['unavailable', 'unknown'] }}"
+            then:
+              - action: light.turn_off
+                target:
+                  entity_id: light.licht_kind
+            else:
+              - action: light.turn_off
+                target:
+                  entity_id: light.yeelight_ceiling1_0x5ea07bf
 
   - binary_sensor:
       - name: At home
